@@ -19,7 +19,7 @@
   "devDependencies": {
     "playwright": "^1.63.0",
     "typescript": "^5.7.0",
-    "vite": "^6.0.0",
+    "vite": "^6.4.6",
     "vite-plugin-glsl": "^1.3.0"
   }
 }
