@@ -1,7 +1,7 @@
 import { FragmentShaderPlugin } from '../../plugin/FragmentShaderPlugin';
-import { EngineContext } from '../../engine/types';
+import type { EngineContext } from '../../engine/types';
 import { ParamSlider } from '../../engine/ParamSlider';
-import { ArrowState } from '../../engine/ArrowInput';
+import type { ArrowState } from '../../engine/ArrowInput';
 import fragmentSrc from './display.glsl';
 
 export class SeaMeltPlugin extends FragmentShaderPlugin {

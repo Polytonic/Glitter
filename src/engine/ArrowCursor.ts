@@ -1,5 +1,5 @@
-import { ArrowState } from './ArrowInput';
-import { EngineContext } from './types';
+import type { ArrowState } from './ArrowInput';
+import type { EngineContext } from './types';
 
 /** Damped motion in viewport-height units, independent of pixel density. */
 export class ArrowCursor {

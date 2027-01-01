@@ -1,13 +1,14 @@
-import { Plugin } from '../../plugin/Plugin';
-import { EngineContext, GestureEvent } from '../../engine/types';
+import type { Plugin } from '../../plugin/Plugin';
+import type { EngineContext, GestureEvent } from '../../engine/types';
 import { createProgram } from '../../engine/gl-utils';
 import { ParamSlider } from '../../engine/ParamSlider';
-import { ArrowState } from '../../engine/ArrowInput';
+import type { ArrowState } from '../../engine/ArrowInput';
 import quadVert from '../../shaders/fullscreen-quad.vert';
 import background from './display.glsl';
 import meshVert from './mesh.vert';
 import meshFrag from './mesh.frag';
-import { contains, distance, lerp, makeSlab, Point, randomSource, Slab, strikeDistances } from './geometry';
+import { contains, distance, lerp, makeSlab, randomSource, strikeDistances } from './geometry';
+import type { Point, Slab } from './geometry';
 
 type Color = [number, number, number, number];
 const ROTATION = -0.035;

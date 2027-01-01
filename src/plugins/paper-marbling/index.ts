@@ -1,12 +1,13 @@
-import { Plugin } from '../../plugin/Plugin';
-import { EngineContext, GestureEvent } from '../../engine/types';
+import type { Plugin } from '../../plugin/Plugin';
+import type { EngineContext, GestureEvent } from '../../engine/types';
 import { createProgram } from '../../engine/gl-utils';
 import { ParamSlider } from '../../engine/ParamSlider';
-import { ArrowState } from '../../engine/ArrowInput';
+import type { ArrowState } from '../../engine/ArrowInput';
 import quadVert from '../../shaders/fullscreen-quad.vert';
 import traceSrc from './trace.glsl';
 import displaySrc from './display.glsl';
-import { DropSpec, PALETTES, RECIPES, Recipe, StrokeTool, SwirlSpec, Vec2, buildRecipe } from './recipes';
+import { PALETTES, RECIPES, buildRecipe } from './recipes';
+import type { DropSpec, Recipe, StrokeTool, SwirlSpec, Vec2 } from './recipes';
 
 // ── Paper marbling (ebru / suminagashi) ───────────────────────────────
 // The bath is an ordered list of ops — ink drops and stylus/comb strokes —

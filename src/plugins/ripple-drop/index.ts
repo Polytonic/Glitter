@@ -1,8 +1,8 @@
-import { Plugin } from '../../plugin/Plugin';
-import { EngineContext, GestureEvent } from '../../engine/types';
+import type { Plugin } from '../../plugin/Plugin';
+import type { EngineContext, GestureEvent } from '../../engine/types';
 import { createProgram } from '../../engine/gl-utils';
 import { ParamSlider } from '../../engine/ParamSlider';
-import { ArrowState } from '../../engine/ArrowInput';
+import type { ArrowState } from '../../engine/ArrowInput';
 import { ArrowCursor } from '../../engine/ArrowCursor';
 import quadVert from '../../shaders/fullscreen-quad.vert';
 import drawingSrc from './display.glsl';

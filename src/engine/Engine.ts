@@ -1,7 +1,7 @@
-import { EngineContext, GestureEvent } from './types';
+import type { EngineContext, GestureEvent } from './types';
 import { InputManager } from './InputManager';
 import { ArrowInput } from './ArrowInput';
-import { Plugin } from '../plugin/Plugin';
+import type { Plugin } from '../plugin/Plugin';
 
 const MAX_DT = 0.1; // Cap dt at 100ms to prevent animation jumps after tab switches
 

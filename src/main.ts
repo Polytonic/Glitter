@@ -1,5 +1,5 @@
 import { Engine } from './engine/Engine';
-import { Plugin } from './plugin/Plugin';
+import type { Plugin } from './plugin/Plugin';
 import { WobbyCellsPlugin } from './plugins/wobbly-cells';
 import { TuringPatternsPlugin } from './plugins/turing-patterns';
 import { BubblePhysicsPlugin } from './plugins/bubble-physics';

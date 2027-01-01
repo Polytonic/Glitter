@@ -1,5 +1,5 @@
-import { Plugin } from './Plugin';
-import { EngineContext, GestureEvent } from '../engine/types';
+import type { Plugin } from './Plugin';
+import type { EngineContext, GestureEvent } from '../engine/types';
 import { createProgram } from '../engine/gl-utils';
 import quadVert from '../shaders/fullscreen-quad.vert';
 

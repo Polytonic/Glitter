@@ -1,5 +1,5 @@
-import { EngineContext, GestureEvent } from '../engine/types';
-import { ArrowState } from '../engine/ArrowInput';
+import type { EngineContext, GestureEvent } from '../engine/types';
+import type { ArrowState } from '../engine/ArrowInput';
 
 export interface Plugin {
   readonly name: string;

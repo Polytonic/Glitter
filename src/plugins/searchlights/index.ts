@@ -1,7 +1,7 @@
 import { FragmentShaderPlugin } from '../../plugin/FragmentShaderPlugin';
-import { EngineContext, GestureEvent } from '../../engine/types';
+import type { EngineContext, GestureEvent } from '../../engine/types';
 import { ParamSlider } from '../../engine/ParamSlider';
-import { ArrowState } from '../../engine/ArrowInput';
+import type { ArrowState } from '../../engine/ArrowInput';
 import { ArrowCursor } from '../../engine/ArrowCursor';
 import fragmentSrc from './display.glsl';
 

@@ -1,4 +1,4 @@
-import { GestureEvent, PointerPos } from './types';
+import type { GestureEvent, PointerPos } from './types';
 
 const TAP_THRESHOLD_PX = 5;
 const TAP_THRESHOLD_MS = 300;

@@ -1,8 +1,8 @@
-import { Plugin } from '../../plugin/Plugin';
-import { EngineContext } from '../../engine/types';
+import type { Plugin } from '../../plugin/Plugin';
+import type { EngineContext } from '../../engine/types';
 import { createProgram } from '../../engine/gl-utils';
 import { ParamSlider } from '../../engine/ParamSlider';
-import { ArrowState } from '../../engine/ArrowInput';
+import type { ArrowState } from '../../engine/ArrowInput';
 import { BubbleSimulation, MAX_BUBBLES, PADDLE_RADIUS } from './simulation';
 import quadVert from '../../shaders/fullscreen-quad.vert';
 import backgroundFrag from './background.glsl';
