@@ -25,7 +25,7 @@ export class SearchlightsPlugin extends FragmentShaderPlugin {
 
   protected fragmentSource() { return fragmentSrc; }
 
-  init(ctx: EngineContext) {
+  override init(ctx: EngineContext) {
     super.init(ctx);
     const s = this.sliders = new ParamSlider();
     s.addSection('Light through haze');
@@ -83,7 +83,7 @@ export class SearchlightsPlugin extends FragmentShaderPlugin {
     s.addNote('Freeze holds the haze and sweep. You can still aim, change the light or rearrange the forms.');
   }
 
-  render(ctx: EngineContext) {
+  override render(ctx: EngineContext) {
     if (!this.paused) {
       this.clock += ctx.dt;
       // Integrating pace avoids a jump in direction when changing the slider.
@@ -92,7 +92,7 @@ export class SearchlightsPlugin extends FragmentShaderPlugin {
     super.render({ ...ctx, time: this.clock });
   }
 
-  protected setUniforms(gl: WebGL2RenderingContext, program: WebGLProgram) {
+  protected override setUniforms(gl: WebGL2RenderingContext, program: WebGLProgram) {
     gl.uniform1i(gl.getUniformLocation(program, 'u_lamps'), this.lamps);
     gl.uniform1i(gl.getUniformLocation(program, 'u_layout'), this.layout);
     gl.uniform1i(gl.getUniformLocation(program, 'u_palette'), this.palette);
@@ -110,14 +110,14 @@ export class SearchlightsPlugin extends FragmentShaderPlugin {
     this.aimingSelect.value = 'hand';
   }
 
-  onGesture(ctx: EngineContext, event: GestureEvent) {
+  override onGesture(ctx: EngineContext, event: GestureEvent) {
     super.onGesture(ctx, event);
     this.keyboard.place(event.pos.x, event.pos.y);
     this.manualAim = true;
     this.aimingSelect.value = 'hand';
   }
 
-  destroy(ctx: EngineContext) {
+  override destroy(ctx: EngineContext) {
     super.destroy(ctx);
     this.sliders.destroy();
   }

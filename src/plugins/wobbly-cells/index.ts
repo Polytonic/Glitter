@@ -30,7 +30,7 @@ export class WobbyCellsPlugin extends FragmentShaderPlugin {
     return fragmentSrc;
   }
 
-  init(ctx: EngineContext) {
+  override init(ctx: EngineContext) {
     super.init(ctx);
     this.controls = new ParamSlider();
     this.controls.addNote('Tap or drag to bend the cells. Freeze holds their motion while the lens stays interactive.');
@@ -86,7 +86,7 @@ export class WobbyCellsPlugin extends FragmentShaderPlugin {
     ]);
   }
 
-  render(ctx: EngineContext) {
+  override render(ctx: EngineContext) {
     // Integrating speed avoids a phase jump when the speed slider changes.
     if (!this.paused) this.motionTime += ctx.dt * this.speed;
     const ease = 1 - Math.exp(-ctx.dt * 14);
@@ -97,7 +97,7 @@ export class WobbyCellsPlugin extends FragmentShaderPlugin {
     super.render(ctx);
   }
 
-  protected setUniforms(gl: WebGL2RenderingContext, program: WebGLProgram) {
+  protected override setUniforms(gl: WebGL2RenderingContext, program: WebGLProgram) {
     if (this.locations.size === 0) {
       for (const name of ['u_time', 'u_mouse', 'u_scale', 'u_wobble', 'u_seam', 'u_glow',
         'u_radius', 'u_lens', 'u_palette', 'u_seed']) {
@@ -125,13 +125,13 @@ export class WobbyCellsPlugin extends FragmentShaderPlugin {
     }
   }
 
-  onGesture(ctx: EngineContext, event: GestureEvent) {
+  override onGesture(ctx: EngineContext, event: GestureEvent) {
     super.onGesture(ctx, event);
     this.keyboard.place(event.pos.x, event.pos.y);
     this.lensActive = true;
   }
 
-  destroy(ctx: EngineContext) {
+  override destroy(ctx: EngineContext) {
     this.controls.destroy();
     this.locations.clear();
     super.destroy(ctx);

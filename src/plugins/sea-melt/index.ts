@@ -19,7 +19,7 @@ export class SeaMeltPlugin extends FragmentShaderPlugin {
     return fragmentSrc;
   }
 
-  init(ctx: EngineContext) {
+  override init(ctx: EngineContext) {
     super.init(ctx);
 
     this.sliders = new ParamSlider();
@@ -56,7 +56,7 @@ export class SeaMeltPlugin extends FragmentShaderPlugin {
     this.drift += this.driftSpeed * dt;
   }
 
-  protected setUniforms(gl: WebGL2RenderingContext, program: WebGLProgram, _ctx: EngineContext) {
+  protected override setUniforms(gl: WebGL2RenderingContext, program: WebGLProgram, _ctx: EngineContext) {
     gl.uniform1f(gl.getUniformLocation(program, 'u_warpStrength'), this.warpStrength);
     gl.uniform1f(gl.getUniformLocation(program, 'u_crestWidth'), this.crestWidth);
     gl.uniform1f(gl.getUniformLocation(program, 'u_drift'), this.drift);
@@ -66,7 +66,7 @@ export class SeaMeltPlugin extends FragmentShaderPlugin {
     gl.uniform2f(gl.getUniformLocation(program, 'u_turn'), t.turnX, t.turnY);
   }
 
-  destroy(ctx: EngineContext) {
+  override destroy(ctx: EngineContext) {
     super.destroy(ctx);
     this.sliders.destroy();
   }
